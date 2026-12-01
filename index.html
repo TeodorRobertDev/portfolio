@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teodor Claudiu-Robert | Game Developer & Programmer</title>
+<meta name="description" content="Portfolio of Teodor Claudiu-Robert, Lead Game Developer and Programmer. Unity, C#, multiplayer, live-ops and cross-platform software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d1a;
+  --bg-2:#0c1528;
+  --card:#101b33;
+  --line:#1e2b47;
+  --text:#e6ecf7;
+  --muted:#93a1bd;
+  --accent:#4f8cff;
+  --accent-2:#22d3a6;
+  --radius:16px;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(7,13,26,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.5px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;font-size:.92rem;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+
+.hero{position:relative;padding:120px 0 100px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(79,140,255,.28),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-200px;bottom:-300px;width:600px;height:600px;background:radial-gradient(circle,rgba(34,211,166,.14),transparent 65%);pointer-events:none}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--muted);background:var(--bg-2)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2)}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;margin:22px 0 14px;letter-spacing:-1px}
+h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:1.2rem;color:var(--muted);margin-bottom:22px}
+.summary{max-width:720px;color:#c3cde0;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{border:1px solid var(--line);background:var(--bg-2)}
+.stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:56px}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:2rem}
+.stat span{color:var(--muted);font-size:.9rem}
+
+section{padding:90px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-weight:600;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.8rem,3.5vw,2.5rem);margin:8px 0 40px}
+
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skill-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.skill-card h3{font-size:1rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.82rem;padding:5px 11px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:#c3cde0}
+
+.job{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.job h3{font-family:"Space Grotesk",sans-serif;font-size:1.4rem}
+.job p{color:var(--muted)}
+.date{color:var(--accent-2);font-weight:500;font-size:.95rem}
+
+.project{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:28px}
+.project.flip{grid-template-columns:1fr 1.25fr}
+.project.flip .shot{order:2}
+.project.text-only{grid-template-columns:1fr}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
+.shot img{transition:transform .4s}
+.shot:hover img{transform:scale(1.03)}
+.project h3{font-family:"Space Grotesk",sans-serif;font-size:1.5rem;margin-bottom:6px}
+.meta{color:var(--accent-2);font-size:.88rem;font-weight:500;margin-bottom:14px}
+.project ul{list-style:none;display:grid;gap:8px;color:#c3cde0;font-size:.95rem}
+.project li{position:relative;padding-left:18px}
+.project li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,border-color .2s}
+.mini:hover{transform:translateY(-4px);border-color:var(--accent)}
+.mini .shot{border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.mini div.body{padding:20px}
+.mini h3{font-size:1.1rem;margin-bottom:4px}
+.mini p{color:var(--muted);font-size:.92rem}
+.year{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent-2);margin-bottom:6px}
+
+.edu{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.edu h3{font-size:1.15rem}
+.edu p{color:var(--muted)}
+
+.contact{text-align:center}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+.contact .cta{justify-content:center}
+
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+
+.lightbox{position:fixed;inset:0;background:rgba(3,6,14,.92);display:none;align-items:center;justify-content:center;padding:24px;z-index:100;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-height:92vh;border-radius:10px}
+
+@media (max-width:860px){
+  .project,.project.flip{grid-template-columns:1fr}
+  .project.flip .shot{order:0}
+  .nav-links{display:none}
+  .skills{grid-template-columns:1fr}
+  .stats{gap:24px}
+  .hero{padding:80px 0 70px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">TCR<span>.</span>dev</a>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#older">Older Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag"><i></i>Bucharest, Romania</span>
+    <h1>Teodor<br><span class="grad">Claudiu-Robert</span></h1>
+    <p class="role">Lead Game Developer & Programmer</p>
+    <p class="summary">Developed and shipped cross-platform games and software products end-to-end, including a Unity mobile title with 100k+ installs. Engineered gameplay systems, real-time multiplayer, backend infrastructure, live-ops, analytics and monetization, while also developing a smart-hospitality platform with room controls, AI assistance, remote management and OTA updates.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#work">View my work</a>
+      <a class="btn btn-ghost" href="mailto:teodorclaudiuDev@yahoo.com">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>100k+</b><span>installs on Wild Goose</span></div>
+      <div class="stat"><b>25+</b><span>enemy types, data-driven</span></div>
+      <div class="stat"><b>2019</b><span>making games since</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Toolkit</p>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-card">
+        <h3>Programming Languages</h3>
+        <div class="chips"><span class="chip">C#</span><span class="chip">C++</span><span class="chip">Kotlin</span><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">HTML/CSS</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Engines & Tools</h3>
+        <div class="chips"><span class="chip">Unity</span><span class="chip">Unreal Engine</span><span class="chip">3ds Max</span><span class="chip">Blender</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">Git</span><span class="chip">Jira</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Backend & Cloud</h3>
+        <div class="chips"><span class="chip">Firebase</span><span class="chip">Firestore</span><span class="chip">Remote Config</span><span class="chip">Crashlytics</span><span class="chip">Cloud Messaging</span><span class="chip">BigQuery</span><span class="chip">Data Studio</span><span class="chip">AWS S3</span><span class="chip">.NET / ASP.NET Core</span><span class="chip">WordPress / WooCommerce</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Networking & Languages</h3>
+        <div class="chips"><span class="chip">Photon PUN2</span><span class="chip">WebSockets</span><span class="chip">Romanian (Native)</span><span class="chip">English (Fluent)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>Selected Work</h2>
+    <div class="job">
+      <div>
+        <h3>Sipstatus Communications</h3>
+        <p>Lead Game Developer / Programmer</p>
+      </div>
+      <span class="date">December 2022 – Present</span>
+    </div>
+
+    <article class="project">
+      <div class="shot"><img src="images/wild-goose.jpg" alt="Wild Goose game screenshots" loading="lazy"></div>
+      <div>
+        <h3>Wild Goose Game: Sally's Story</h3>
+        <p class="meta">Unity · iOS & Android · 100k+ installs</p>
+        <ul>
+          <li>Lead programmer and game/level designer, from concept to live release.</li>
+          <li>Modular, data-driven gameplay system with 25+ enemy types.</li>
+          <li>Real-time competitive multiplayer and matchmaking with Photon PUN2.</li>
+          <li>IAP, in-game store, boosters and AdMob ads with mediation.</li>
+          <li>A/B testing and analytics with Firebase, BigQuery and Data Studio.</li>
+          <li>Firebase live-ops backend, AWS S3 asset delivery, leaderboards and minigames.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <div class="shot"><img src="images/smart-home.jpg" alt="Smart Home guest app screenshots" loading="lazy"></div>
+      <div>
+        <h3>Smart Home Guest Experience App</h3>
+        <p class="meta">Android · Kotlin · Firebase · OpenAI API</p>
+        <ul>
+          <li>Smart-room app on managed Android tablets with system-level hardware access.</li>
+          <li>Native Kotlin modules for device-level functionality.</li>
+          <li>Remote AC control (SLWF-01 PRO) and Govee smart lighting.</li>
+          <li>Reception calling and an AI assistant powered by the OpenAI API.</li>
+          <li>Pynbooking integration triggering checkout and feedback on the last day of each stay.</li>
+          <li>OTA updates through Firebase Storage and a custom 3ds Max wall mount.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project text-only">
+      <div>
+        <h3>Trivia Game</h3>
+        <p class="meta">Unity · .NET / ASP.NET Core · WebSockets · Cross-platform</p>
+        <ul>
+          <li>Real-time multiplayer trivia with a custom ASP.NET Core WebSocket server, matchmaking, live scoring and Elo ranking.</li>
+          <li>Concurrent match engine with per-match fault isolation.</li>
+          <li>Disconnect and reconnection handling with timeout states, forfeit timers and result retention.</li>
+          <li>Firestore-based server discovery with heartbeat monitoring and stale server removal.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="images/connecting-minds.jpg" alt="Connecting Minds Academy website screenshots" loading="lazy"></div>
+      <div>
+        <h3>CMAcademy: Psychology Course Platform</h3>
+        <p class="meta">WordPress · WooCommerce · PHP</p>
+        <ul>
+          <li>Custom platform for selling accredited psychology courses.</li>
+          <li>Scripts automating course setup across dates and customer categories.</li>
+          <li>Dynamic pre-checkout forms based on course and category.</li>
+          <li>Netopia payments and SmartBill invoicing integration.</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="job" style="margin-top:60px">
+      <div>
+        <h3>Techdesignimp SRL</h3>
+        <p>Independent Developer · freelance websites and indie game prototypes</p>
+      </div>
+      <span class="date">2021 – 2025</span>
+    </div>
+  </div>
+</section>
+
+<section id="older">
+  <div class="wrap">
+    <p class="eyebrow">Archive</p>
+    <h2>Older Indie Projects</h2>
+    <div class="grid">
+      <div class="mini">
+        <div class="shot"><img src="images/spaceships-underground-arcade.jpg" alt="Spaceships Underground Arcade" loading="lazy"></div>
+        <div class="body"><span class="year">2021</span><h3>Spaceships Underground Arcade</h3><p>Tunnel racing arcade game with a ship hangar, upgrades and career missions.</p></div>
+      </div>
+      <div class="mini">
+        <div class="shot"><img src="images/techdesignimp.jpg" alt="TECHDESIGNIMP website" loading="lazy"></div>
+        <div class="body"><span class="year">2021</span><h3>TECHDESIGNIMP Website</h3><p>Company website for web and software development services.</p></div>
+      </div>
+      <div class="mini">
+        <div class="shot"><img src="images/agent77.jpg" alt="AGENT77" loading="lazy"></div>
+        <div class="body"><span class="year">2020</span><h3>AGENT77</h3><p>Mobile game with a campaign map, missions and an intel system.</p></div>
+      </div>
+      <div class="mini">
+        <div class="shot"><img src="images/launch-program.jpg" alt="Launch Program" loading="lazy"></div>
+        <div class="body"><span class="year">2019</span><h3>Launch Program</h3><p>Vertical space shooter with missions and ship customization.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <p class="eyebrow">Education</p>
+    <h2>Background</h2>
+    <div class="edu">
+      <div>
+        <h3>"Titu Maiorescu" University</h3>
+        <p>Faculty of Informatics · Bucharest, Romania</p>
+      </div>
+      <span class="date">2019 – 2022</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's work together</h2>
+    <p>Open to game development and programming roles.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:teodorclaudiuDev@yahoo.com">teodorclaudiuDev@yahoo.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Teodor Claudiu-Robert</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = lightbox.querySelector("img");
+document.querySelectorAll(".shot img").forEach(img => {
+  img.addEventListener("click", () => {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add("open");
+  });
+});
+lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+</script>
+</body>
+</html>
